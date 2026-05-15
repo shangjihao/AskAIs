@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "AskAIs - 一问多答",
+  "version": "1.0.0",
+  "description": "向 ChatGPT、Claude、Grok 同时提问，方便对比不同 AI 的回答。",
+  "permissions": ["tabs", "scripting", "storage", "activeTab"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://grok.com/*",
+    "https://x.com/i/grok*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AskAIs",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

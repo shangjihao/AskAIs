@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>AskAIs</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AskAIs</h1>
+      <p class="subtitle">一次提问，多家 AI 同时作答</p>
+    </header>
+
+    <div class="current-tab" id="currentTab">
+      <span class="label">当前页面：</span>
+      <span class="value" id="currentTabValue">未识别</span>
+    </div>
+
+    <textarea
+      id="question"
+      placeholder="在这里输入你要问的问题…（⌘/Ctrl+Enter 发送）"
+      rows="6"
+      autofocus
+    ></textarea>
+
+    <div class="targets">
+      <div class="targets-header">
+        <span>发送到：</span>
+        <button class="link-btn" id="selectAll" type="button">全选</button>
+      </div>
+      <label class="target">
+        <input type="checkbox" data-ai="chatgpt" checked>
+        <span class="dot dot-chatgpt"></span>
+        <span class="name">ChatGPT</span>
+        <span class="hint" data-hint="chatgpt"></span>
+      </label>
+      <label class="target">
+        <input type="checkbox" data-ai="claude" checked>
+        <span class="dot dot-claude"></span>
+        <span class="name">Claude</span>
+        <span class="hint" data-hint="claude"></span>
+      </label>
+      <label class="target">
+        <input type="checkbox" data-ai="grok" checked>
+        <span class="dot dot-grok"></span>
+        <span class="name">Grok</span>
+        <span class="hint" data-hint="grok"></span>
+      </label>
+    </div>
+
+    <div class="options">
+      <label class="opt">
+        <input type="checkbox" id="autoSubmit" checked>
+        <span>自动提交（关闭则只填入不发送）</span>
+      </label>
+      <p class="opt-hint">已打开的 AI 标签会被复用；若处于已有对话则自动开启新对话。</p>
+    </div>
+
+    <button class="primary" id="sendBtn">
+      <span class="send-text">发送到所选 AI</span>
+      <span class="shortcut">⌘↵</span>
+    </button>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
